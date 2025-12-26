@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neon Border Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="calc" role="application" aria-label="Calculator">
+    <!-- Display -->
+    <section class="display" aria-label="Result display">
+      <div id="expr" class="expr" aria-hidden="true"></div>
+      <div id="out" class="out" aria-live="polite">0</div>
+    </section>
+
+    <!-- Keys -->
+    <section class="keys" aria-label="Calculator buttons">
+      <!-- Row 1 -->
+      <button class="key key--action" data-action="clear" aria-label="Clear"><span>C</span></button>
+      <button class="key key--op" data-op="/" aria-label="Divide"><span>÷</span></button>
+      <button class="key key--op" data-op="*" aria-label="Multiply"><span>×</span></button>
+      <button class="key key--action" data-action="backspace" aria-label="Backspace"><span>⌫</span></button>
+
+      <!-- Row 2 -->
+      <button class="key key--num" data-num="7"><span>7</span></button>
+      <button class="key key--num" data-num="8"><span>8</span></button>
+      <button class="key key--num" data-num="9"><span>9</span></button>
+      <button class="key key--op" data-op="-" aria-label="Minus"><span>−</span></button>
+
+      <!-- Row 3 -->
+      <button class="key key--num" data-num="4"><span>4</span></button>
+      <button class="key key--num" data-num="5"><span>5</span></button>
+      <button class="key key--num" data-num="6"><span>6</span></button>
+      <button class="key key--op" data-op="+" aria-label="Plus"><span>+</span></button>
+
+      <!-- Row 4 -->
+      <button class="key key--num" data-num="1"><span>1</span></button>
+      <button class="key key--num" data-num="2"><span>2</span></button>
+      <button class="key key--num" data-num="3"><span>3</span></button>
+
+      <!-- Equals spans 2 rows like your photo -->
+      <button class="key key--eq" data-action="equals" aria-label="Equals"><span>=</span></button>
+
+      <!-- Row 5 -->
+      <button class="key key--action" data-action="percent" aria-label="Percent"><span>%</span></button>
+      <button class="key key--num" data-num="0"><span>0</span></button>
+      <button class="key key--num" data-num="." aria-label="Decimal"><span>.</span></button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

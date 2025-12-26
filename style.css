@@ -1,0 +1,277 @@
+/* ==========================================================
+   Neon Border Calculator — dark grey starry vibe + blue accent
+   RGB keyboard edge glow ONLY on borders (NOT button fill)
+   Layout matches reference image (equals spans 2 rows)
+   ========================================================== */
+
+   :root{
+    --bg0:#050608;
+    --bg1:#0a0c10;
+  
+    --panel:#0f1217;
+    --panel2:#0c0f14;
+  
+    --stroke: rgba(255,255,255,0.10);
+    --stroke2: rgba(255,255,255,0.14);
+  
+    --text: rgba(255,255,255,0.92);
+    --muted: rgba(255,255,255,0.55);
+  
+    /* accent like the photo */
+    --blue:#3b82ff;      /* primary blue */
+    --blueSoft:#58a6ff;  /* neon-ish */
+    --white:#ffffff;
+  
+    /* RGB EDGE GLOW COLORS (PROMINENT) */
+    --neonBlue:   rgba(88,166,255,0.98);
+    --neonBlue2:  rgba(59,130,255,0.92);
+    --neonRed:    rgba(255,46,77,0.98);     /* BRIGHT RED */
+    --neonViolet: rgba(167,139,250,0.92);
+  
+    /* glow knobs */
+    --ringInset: -3px;         /* how far glow extends out */
+    --ringPad: 3px;            /* border thickness for glow ring */
+    --ringBlur: 15px;          /* makes it pop like RGB keyboard */
+    --ringOpacity: 0.98;
+  
+    --shadow: 0 28px 80px rgba(0,0,0,0.68);
+    --r: 28px;
+    --rKey: 22px;
+  }
+  
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1200px 700px at 25% 15%, rgba(59,130,255,0.15), transparent 58%),
+      radial-gradient(900px 520px at 78% 74%, rgba(88,166,255,0.12), transparent 62%),
+      linear-gradient(180deg, var(--bg0), var(--bg1));
+    display:grid;
+    place-items:center;
+    padding: 18px;
+    overflow:hidden;
+  }
+  
+  /* starry specks */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.18) 50%, transparent 52%),
+      radial-gradient(1px 1px at 38% 10%, rgba(255,255,255,0.12) 50%, transparent 52%),
+      radial-gradient(1px 1px at 70% 22%, rgba(255,255,255,0.14) 50%, transparent 52%),
+      radial-gradient(1px 1px at 18% 62%, rgba(255,255,255,0.12) 50%, transparent 52%),
+      radial-gradient(1px 1px at 52% 74%, rgba(255,255,255,0.10) 50%, transparent 52%),
+      radial-gradient(1px 1px at 84% 66%, rgba(255,255,255,0.11) 50%, transparent 52%),
+      radial-gradient(1px 1px at 92% 38%, rgba(255,255,255,0.12) 50%, transparent 52%);
+    opacity: .9;
+    filter: blur(0.2px);
+  }
+  
+  /* calculator shell */
+  .calc{
+    width: min(420px, 96vw);
+    border-radius: var(--r);
+    background: linear-gradient(180deg, rgba(17,20,26,0.92), rgba(10,12,16,0.92));
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+  
+  /* display */
+  .display{
+    padding: 18px 18px 14px;
+    background: linear-gradient(180deg, rgba(10,12,16,0.85), rgba(8,10,14,0.82));
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  
+  .expr{
+    min-height: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align:right;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow: ellipsis;
+    padding-bottom: 6px;
+  }
+  
+  .out{
+    --outSize: 56px;
+    font-weight: 900;
+    font-size: var(--outSize);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-align:right;
+  
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+  
+    scrollbar-width: none;
+  }
+  .out::-webkit-scrollbar{ height: 0; }
+  
+  /* keys grid */
+  .keys{
+    padding: 18px;
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 84px;
+    gap: 16px;
+    background: radial-gradient(900px 520px at 50% 0%, rgba(59,130,255,0.08), transparent 65%);
+  }
+  
+  /* base key */
+  .key{
+    position:relative;
+    border: 0;
+    border-radius: var(--rKey);
+    background: linear-gradient(180deg, rgba(30,34,41,0.98), rgba(24,28,34,0.98));
+    color: rgba(255,255,255,0.88);
+    font-size: 38px;
+    font-weight: 700;
+    cursor:pointer;
+    user-select:none;
+  
+    box-shadow:
+      0 18px 40px rgba(0,0,0,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+  
+    transition: transform .12s ease;
+    isolation: isolate;
+  }
+  
+  /* keep text above all effects */
+  .key span{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    height:100%;
+    position:relative;
+    z-index: 2;
+  }
+  
+  /* bevel border */
+  .key::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius: var(--rKey);
+    border: 1px solid rgba(255,255,255,0.08);
+    pointer-events:none;
+    z-index: 1;
+  }
+  
+  /* EDGE-ONLY RGB GLOW RING (MASKED OUT CENTER) */
+  .key::before{
+    content:"";
+    position:absolute;
+    inset: var(--ringInset);
+    border-radius: calc(var(--rKey) + 3px);
+  
+    /* RGB gradient includes BRIGHT RED */
+    background: linear-gradient(90deg,
+      var(--neonBlue),
+      var(--neonViolet),
+      var(--neonRed),
+      var(--neonBlue)
+    );
+  
+    /* ring only */
+    padding: var(--ringPad);
+  
+    /* mask removes the center so it’s ONLY an edge glow */
+      
+              
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+  
+    filter: blur(var(--ringBlur));
+    opacity: 0;
+    z-index: 0;
+    transition: opacity .18s ease, filter .18s ease, transform .18s ease, background .18s ease;
+  }
+  
+  /* press */
+  .key:active{ transform: translateY(1px) scale(0.995); }
+  
+  /* NUMBERS: blue-dominant edge glow */
+  .key--num:hover::before{
+    opacity: var(--ringOpacity);
+    filter: blur(var(--ringBlur));
+    transform: scale(1.02);
+    background: linear-gradient(90deg,
+      var(--neonBlue),
+      var(--neonBlue2),
+      var(--neonViolet),
+      var(--neonBlue)
+    );
+  }
+  
+  /* OPERATORS/ACTIONS: RGB edge glow (BRIGHT RED shows here) */
+  .key--op,
+  .key--action{
+    color: rgba(88,166,255,0.95);
+  }
+  .key--op:hover::before,
+  .key--action:hover::before{
+    opacity: var(--ringOpacity);
+    filter: blur(calc(var(--ringBlur) + 2px));
+    transform: scale(1.02);
+    background: linear-gradient(90deg,
+      var(--neonBlue),
+      var(--neonViolet),
+      var(--neonRed),
+      var(--neonBlue)
+    );
+  }
+  
+  /* Equals: blue pill like photo */
+  .key--eq{
+    background: linear-gradient(180deg, rgba(59,130,255,1), rgba(43,110,255,1));
+    color: rgba(255,255,255,0.96);
+    font-weight: 800;
+    font-size: 46px;
+  
+    grid-column: 4;
+    grid-row: 4 / span 2;
+  }
+  .key--eq::after{
+    border-color: rgba(255,255,255,0.12);
+  }
+  .key--eq:hover::before{
+    opacity: 1;
+    filter: blur(calc(var(--ringBlur) + 3px));
+    transform: scale(1.02);
+    background: linear-gradient(90deg,
+      var(--neonBlue),
+      rgba(255,255,255,0.10),
+      var(--neonViolet),
+      var(--neonBlue)
+    );
+  }
+  
+  /* backspace icon size */
+  .key[data-action="backspace"]{
+    font-size: 34px;
+  }
+  
+  /* responsive */
+  @media (max-width: 420px){
+    .keys{
+      grid-auto-rows: 76px;
+      gap: 14px;
+      padding: 16px;
+    }
+    .key{ font-size: 34px; }
+    .key--eq{ font-size: 42px; }
+    .out{ --outSize: 52px; }
+  }
